@@ -1,0 +1,8 @@
+project_id,risk_score,risk_band,actual_material_overrun,top_driver,model_version,scored_at
+AMR-006,0.7854,HIGH,0,+early_overrun_pct,logreg-v1,2026-12-12
+AMR-004,0.353,MEDIUM,0,+max_delay_days,logreg-v1,2026-12-12
+AMR-007,0.1986,LOW,0,-spike_days,logreg-v1,2026-12-12
+AMR-001,0.0542,LOW,0,-early_overrun_pct,logreg-v1,2026-12-12
+AMR-005,0.0499,LOW,0,-early_overrun_pct,logreg-v1,2026-12-12
+AMR-002,0.0394,LOW,0,-early_overrun_pct,logreg-v1,2026-12-12
+AMR-003,0.0256,LOW,0,-early_overrun_pct,logreg-v1,2026-12-12

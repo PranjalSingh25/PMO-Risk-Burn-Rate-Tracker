@@ -1,0 +1,2 @@
+experiment_id,pairs,treatment_change,control_change,lift_pct,ci_low,ci_high,p_value,welch_p_value,incremental_revenue,incremental_ci_low,incremental_ci_high,cannibalization_pct,cannibalization_ci_low,cannibalization_ci_high,net_dense_lift
+EXP-PROMO-2025,50,0.099196,0.017174000000000002,0.082022,0.06923356130893754,0.09481043869106245,2.3289964499091985e-17,5.089762361124214e-21,84648.93290391231,69801.00433769762,100395.43699463009,-0.02647,-0.04369739519770651,-0.00924260480229349,0.055552

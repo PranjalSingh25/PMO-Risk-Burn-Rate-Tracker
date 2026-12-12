@@ -109,8 +109,15 @@ def generate_project_rows(project: dict) -> list[dict]:
     total_days = (end - start).days
     planned_daily = project["planned_daily_budget"]
 
-    spike_days = set(random.sample(range(total_days), k=max(3, total_days // 30)))
-    null_days  = set(random.sample(range(total_days), k=max(5, total_days // 25)))
+    # Optional knobs used by the historical portfolio generator. Defaults
+    # reproduce the original live-project simulation exactly.
+    actual_mean = float(project.get("actual_mean", 1.02))
+    spike_rate = float(project.get("spike_rate", 1 / 30))
+
+    spike_count = min(total_days - 1, max(3, int(total_days * spike_rate)))
+    null_count = min(total_days - 1, max(5, total_days // 25))
+    spike_days = set(random.sample(range(total_days), k=spike_count))
+    null_days  = set(random.sample(range(total_days), k=null_count))
 
     cumulative_actual = 0.0
     cumulative_planned = 0.0
@@ -122,7 +129,7 @@ def generate_project_rows(project: dict) -> list[dict]:
 
         planned_spend_today = planned_daily * np.random.normal(1.0, 0.05)
 
-        actual_spend_today = planned_daily * np.random.normal(1.02, 0.08)
+        actual_spend_today = planned_daily * np.random.normal(actual_mean, 0.08)
 
         if day_offset in spike_days:
             actual_spend_today *= np.random.uniform(1.15, 1.45)
@@ -172,13 +179,20 @@ def generate_project_rows(project: dict) -> list[dict]:
     return rows
 
 
-def main():
+def main(config: dict | None = None, output_path: str | Path | None = None):
     print("=" * 60)
     print("  Phase 1: Data Simulation")
     print("=" * 60)
 
+    # Re-seed on every run so repeated builds are identical.
+    np.random.seed(RANDOM_SEED)
+    random.seed(RANDOM_SEED)
+
+    projects = config["projects"] if config else PROJECTS
+    out_path = Path(output_path) if output_path else OUTPUT_PATH
+
     all_rows = []
-    for project in PROJECTS:
+    for project in projects:
         rows = generate_project_rows(project)
         all_rows.extend(rows)
         print(f"  {project['project_id']} ({project['client']}) -> {len(rows):,} rows")
@@ -187,14 +201,14 @@ def main():
 
     df = df.sample(frac=1, random_state=RANDOM_SEED).reset_index(drop=True)
 
-    os.makedirs(str(OUTPUT_PATH.parent), exist_ok=True)
-    df.to_csv(str(OUTPUT_PATH), index=False)
+    os.makedirs(str(out_path.parent), exist_ok=True)
+    df.to_csv(str(out_path), index=False)
 
     print(f"\n  Total rows  : {len(df):,}")
     print(f"  Projects    : {df['project_id'].nunique()}")
     print(f"  Nulls       : {df.isnull().sum().sum()}")
     print(f"  Spike days  : {df['is_spike_day'].sum()}")
-    print(f"\n  Saved -> {OUTPUT_PATH}")
+    print(f"\n  Saved -> {out_path}")
     print("=" * 60)
 
 

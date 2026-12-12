@@ -1,0 +1,13 @@
+region,store_format,pairs,lift_pct,avg_incremental_weekly_revenue
+North,Urban,2,0.1289,22670.13
+South,Urban,4,0.1179,11826.83
+North,Outlet,3,0.0995,8717.82
+East,Suburban,5,0.0943,9553.5
+North,Suburban,3,0.0839,9693.55
+West,Outlet,9,0.0818,13032.0
+East,Urban,7,0.0792,8847.26
+West,Urban,5,0.0716,8232.62
+East,Outlet,2,0.0661,7329.89
+South,Suburban,4,0.0652,14531.86
+West,Suburban,3,0.0548,7031.88
+South,Outlet,3,0.0481,6380.63

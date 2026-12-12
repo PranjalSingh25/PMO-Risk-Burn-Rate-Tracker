@@ -1,6 +1,14 @@
 __pycache__/
 *.pyc
+.pytest_cache/
 .env
 venv/
 .venv/
 *.egg-info/
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/experiment_stores.csv
+data/experiment_weekly.csv
+data/historical_raw.csv
+data/historical_clean.csv

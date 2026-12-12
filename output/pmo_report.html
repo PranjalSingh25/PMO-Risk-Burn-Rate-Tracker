@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMO Burn Risk Report</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px; background: #0d1117; color: #c9d1d9;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  h1 { margin: 0 0 4px; font-size: 26px; color: #ffffff; }
+  .sub { color: #8b949e; margin-bottom: 28px; }
+  .cards { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .card {
+    background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+    padding: 16px 20px; min-width: 150px;
+  }
+  .card .label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #8b949e; }
+  .card .value { font-size: 28px; font-weight: 700; margin-top: 6px; }
+  h2 { font-size: 18px; margin: 28px 0 12px; color: #ffffff; }
+  table { width: 100%; border-collapse: collapse; background: #161b22; border-radius: 10px; overflow: hidden; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #21262d; font-size: 14px; }
+  th { color: #8b949e; font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
+  tr:last-child td { border-bottom: none; }
+  .pill { border: 1px solid; border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+  .bar-track { background: #21262d; height: 8px; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; }
+  .note { color: #8b949e; font-size: 13px; margin: -4px 0 14px; max-width: 900px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <h1>PMO Burn Risk Report</h1>
+  <div class="sub">Warehouse as of 2024-12-30 - project portfolio, promotion experiment and risk model</div>
+  <div class="cards"><div class="card"><div class="label">Projects</div><div class="value" style="color:#00d4ff">7</div></div><div class="card"><div class="label">Critical now</div><div class="value" style="color:#ff4444">0</div></div><div class="card"><div class="label">Warnings now</div><div class="value" style="color:#ffa500">0</div></div><div class="card"><div class="label">Alerts logged</div><div class="value" style="color:#ffa500">5</div></div><div class="card"><div class="label">Projected overrun</div><div class="value" style="color:#ffd700">$173,791</div></div><div class="card"><div class="label">Avg health</div><div class="value" style="color:#00ff7f">86.8/100</div></div></div>
+
+  <h2>Project position</h2>
+  <table>
+    <thead><tr>
+      <th>Project</th><th>Client</th><th>Status</th><th>Overrun</th>
+      <th>Health</th><th>CPI</th><th>SPI</th><th>EAC</th><th>Projected overrun</th>
+    </tr></thead>
+    <tbody><tr><td>AMR-006</td><td>Unilever - Rotterdam DC</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">ON TRACK</span></td><td>+3.6%<div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#00ff7f"></div></div></td><td>82</td><td>0.97</td><td>1.00</td><td>$717,788</td><td>$24,889</td></tr><tr><td>AMR-004</td><td>Bosch - Stuttgart Plant</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">ON TRACK</span></td><td>+2.9%<div class="bar-track"><div class="bar-fill" style="width:81.3%;background:#00ff7f"></div></div></td><td>85</td><td>0.97</td><td>1.00</td><td>$782,660</td><td>$22,187</td></tr><tr><td>AMR-007</td><td>Foxconn - Shenzhen Assembly</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">ON TRACK</span></td><td>+2.8%<div class="bar-track"><div class="bar-fill" style="width:78.0%;background:#00ff7f"></div></div></td><td>86</td><td>0.97</td><td>1.00</td><td>$1,449,334</td><td>$39,465</td></tr><tr><td>AMR-002</td><td>Coca-Cola - Atlanta Warehouse</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">ON TRACK</span></td><td>+2.6%<div class="bar-track"><div class="bar-fill" style="width:73.3%;background:#00ff7f"></div></div></td><td>87</td><td>0.97</td><td>1.00</td><td>$760,780</td><td>$19,484</td></tr><tr><td>AMR-005</td><td>Amazon - Dallas FC</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">ON TRACK</span></td><td>+2.3%<div class="bar-track"><div class="bar-fill" style="width:64.6%;background:#00ff7f"></div></div></td><td>88</td><td>0.98</td><td>1.00</td><td>$1,248,521</td><td>$28,287</td></tr><tr><td>AMR-001</td><td>Ford Motor - Michigan Facility</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">ON TRACK</span></td><td>+2.1%<div class="bar-track"><div class="bar-fill" style="width:59.6%;background:#00ff7f"></div></div></td><td>89</td><td>0.98</td><td>1.00</td><td>$853,952</td><td>$17,890</td></tr><tr><td>AMR-003</td><td>DHL - Singapore Hub</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">ON TRACK</span></td><td>+2.1%<div class="bar-track"><div class="bar-fill" style="width:57.4%;background:#00ff7f"></div></div></td><td>90</td><td>0.98</td><td>1.00</td><td>$1,067,536</td><td>$21,589</td></tr></tbody>
+  </table>
+
+  <h2>Escalation priority (model)</h2>
+  <div class="note">Logistic regression trained on 120 simulated historical projects, scored at the 25% timeline cutoff. Cross-validated ROC AUC 0.871, PR AUC 0.731, Brier 0.134. Top quartile 67% vs bottom 0%. None of the seven live projects finished above the 4% materiality line, so the live column checks false positives; the evidence is the cross-validated result.</div>
+  <table>
+    <thead><tr>
+      <th>Project</th><th>Risk score</th><th>Band</th><th>Actual overrun?</th><th>Top driver</th>
+    </tr></thead>
+    <tbody><tr><td>AMR-006</td><td>0.79</td><td><span class="pill" style="border-color:#ff4444;color:#ff4444">HIGH</span></td><td>No</td><td>+early_overrun_pct</td></tr><tr><td>AMR-004</td><td>0.35</td><td><span class="pill" style="border-color:#ffa500;color:#ffa500">MEDIUM</span></td><td>No</td><td>+max_delay_days</td></tr><tr><td>AMR-007</td><td>0.20</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">LOW</span></td><td>No</td><td>-spike_days</td></tr><tr><td>AMR-001</td><td>0.05</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">LOW</span></td><td>No</td><td>-early_overrun_pct</td></tr><tr><td>AMR-005</td><td>0.05</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">LOW</span></td><td>No</td><td>-early_overrun_pct</td></tr><tr><td>AMR-002</td><td>0.04</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">LOW</span></td><td>No</td><td>-early_overrun_pct</td></tr><tr><td>AMR-003</td><td>0.03</td><td><span class="pill" style="border-color:#00ff7f;color:#00ff7f">LOW</span></td><td>No</td><td>-early_overrun_pct</td></tr></tbody>
+  </table>
+
+  <h2>Promotion experiment</h2>
+  <div class="note">
+    50 matched pairs, pre/post design. Cannibalization compares
+    nearby spillover stores with far controls, not the paired controls.
+  </div>
+  <div class="cards"><div class="card"><div class="label">Direct lift</div><div class="value" style="color:#00ff7f">+8.20%</div></div><div class="card"><div class="label">95% CI</div><div class="value" style="color:#00d4ff">+6.92% to +9.48%</div></div><div class="card"><div class="label">p-value</div><div class="value" style="color:#ffd700">&lt;0.001</div></div><div class="card"><div class="label">Incremental revenue</div><div class="value" style="color:#00ff7f">$84,649</div></div><div class="card"><div class="label">Cannibalization</div><div class="value" style="color:#ffa500">-2.65%</div></div></div>
+  <table>
+    <thead><tr>
+      <th>Region</th><th>Format</th><th>Pairs</th><th>Lift</th><th>Incremental / week</th>
+    </tr></thead>
+    <tbody><tr><td>North</td><td>Urban</td><td>2</td><td>+12.89%</td><td>$22,670</td></tr><tr><td>South</td><td>Urban</td><td>4</td><td>+11.79%</td><td>$11,827</td></tr><tr><td>North</td><td>Outlet</td><td>3</td><td>+9.95%</td><td>$8,718</td></tr><tr><td>East</td><td>Suburban</td><td>5</td><td>+9.43%</td><td>$9,554</td></tr><tr><td>North</td><td>Suburban</td><td>3</td><td>+8.39%</td><td>$9,694</td></tr><tr><td>West</td><td>Outlet</td><td>9</td><td>+8.18%</td><td>$13,032</td></tr><tr><td>East</td><td>Urban</td><td>7</td><td>+7.92%</td><td>$8,847</td></tr><tr><td>West</td><td>Urban</td><td>5</td><td>+7.16%</td><td>$8,233</td></tr><tr><td>East</td><td>Outlet</td><td>2</td><td>+6.61%</td><td>$7,330</td></tr><tr><td>South</td><td>Suburban</td><td>4</td><td>+6.52%</td><td>$14,532</td></tr><tr><td>West</td><td>Suburban</td><td>3</td><td>+5.48%</td><td>$7,032</td></tr><tr><td>South</td><td>Outlet</td><td>3</td><td>+4.81%</td><td>$6,381</td></tr></tbody>
+  </table>
+
+  <h2>Alert history</h2>
+  <table>
+    <thead><tr>
+      <th>Type</th><th>Project</th><th>Client</th><th>Date</th>
+      <th>Overrun</th><th>Overrun $</th><th>Projected $</th>
+    </tr></thead>
+    <tbody><tr><td><span class="pill" style="border-color:#ff4444;color:#ff4444">CRITICAL</span></td><td>AMR-003</td><td>DHL - Singapore Hub</td><td>2024-03-10</td><td>11.2%</td><td>$580</td><td>$131,663</td></tr><tr><td><span class="pill" style="border-color:#ffa500;color:#ffa500">WARNING</span></td><td>AMR-001</td><td>Ford Motor - Michigan Facility</td><td>2024-01-17</td><td>5.2%</td><td>$663</td><td>$40,696</td></tr><tr><td><span class="pill" style="border-color:#ffa500;color:#ffa500">WARNING</span></td><td>AMR-002</td><td>Coca-Cola - Atlanta Warehouse</td><td>2024-02-07</td><td>6.3%</td><td>$1,674</td><td>$48,519</td></tr><tr><td><span class="pill" style="border-color:#ffa500;color:#ffa500">WARNING</span></td><td>AMR-006</td><td>Unilever - Rotterdam DC</td><td>2024-02-19</td><td>7.0%</td><td>$1,220</td><td>$44,986</td></tr><tr><td><span class="pill" style="border-color:#ffa500;color:#ffa500">WARNING</span></td><td>AMR-007</td><td>Foxconn - Shenzhen Assembly</td><td>2024-05-23</td><td>5.5%</td><td>$7,287</td><td>$68,433</td></tr></tbody>
+  </table>
+</body>
+</html>

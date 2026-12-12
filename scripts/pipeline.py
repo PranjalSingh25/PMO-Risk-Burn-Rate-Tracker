@@ -11,7 +11,7 @@ CLEAN_PATH = BASE_DIR / "data" / "clean_telemetry.csv"
 def ingest(path: str) -> pd.DataFrame:
     print("\n[1/5] Reading raw telemetry...")
     if not os.path.exists(path):
-        sys.exit(f"  File not found: {path}\n  Run 01_generate_data.py first.")
+        sys.exit(f"  File not found: {path}\n  Run scripts/generate_data.py first.")
     df = pd.read_csv(path, low_memory=False)
     print(f"  Loaded {len(df):,} rows x {len(df.columns)} columns")
     nulls = df.isnull().sum().sum()
@@ -20,7 +20,7 @@ def ingest(path: str) -> pd.DataFrame:
     return df
 
 
-def clean(df: pd.DataFrame) -> pd.DataFrame:
+def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     print("\n[2/5] Cleaning...")
 
     original_len = len(df)
@@ -113,7 +113,7 @@ def enrich(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def validate_and_save(df: pd.DataFrame) -> pd.DataFrame:
+def validate_and_save(df: pd.DataFrame, clean_path: Path = CLEAN_PATH) -> pd.DataFrame:
     print("\n[5/5] Validating and saving...")
 
     assert df["date"].isnull().sum() == 0,              "Date nulls remain"
@@ -121,9 +121,9 @@ def validate_and_save(df: pd.DataFrame) -> pd.DataFrame:
     assert df["actual_daily_spend_usd"].isnull().sum() == 0, "Spend nulls remain"
     assert (df["actual_daily_spend_usd"] >= 0).all(),   "Negative spend values"
 
-    os.makedirs(str(CLEAN_PATH.parent), exist_ok=True)
-    df.to_csv(str(CLEAN_PATH), index=False)
-    print(f"  Saved -> {CLEAN_PATH}")
+    os.makedirs(str(clean_path.parent), exist_ok=True)
+    df.to_csv(str(clean_path), index=False)
+    print(f"  Saved -> {clean_path}")
 
     print(f"\n  Rows        : {len(df):,}")
     print(f"  Projects    : {df['project_id'].nunique()}")
@@ -134,16 +134,20 @@ def validate_and_save(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def run_pipeline() -> pd.DataFrame:
+def run_pipeline(raw_path: str | Path | None = None,
+                 clean_path: str | Path | None = None) -> pd.DataFrame:
     print("=" * 60)
     print("  Phase 2: Processing Pipeline")
     print("=" * 60)
 
-    df = ingest(str(RAW_PATH))
-    df = clean(df)
+    raw = Path(raw_path) if raw_path else RAW_PATH
+    clean = Path(clean_path) if clean_path else CLEAN_PATH
+
+    df = ingest(str(raw))
+    df = clean_dataframe(df)
     df = recalculate_cumulative(df)
     df = enrich(df)
-    df = validate_and_save(df)
+    df = validate_and_save(df, clean)
 
     print(f"\n  Pipeline complete. Shape: {df.shape}")
     print("=" * 60)

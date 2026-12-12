@@ -1,0 +1,93 @@
+# PMO Burn Risk Tracker configuration
+#
+# CLI flags override environment variables, which override this file.
+# Keep this file in sync with any new deployment projects.
+
+thresholds:
+  critical_overrun: 0.10   # CRITICAL when overrun > 10%
+  warning_overrun: 0.05    # WARNING when overrun > 5%
+
+notify:
+  channel: slack
+  min_severity: CRITICAL
+  webhook_env: PMO_SLACK_WEBHOOK_URL
+
+report:
+  output_path: output/pmo_report.html
+  max_alerts: 10
+
+experiment:
+  seed: 42
+  pairs: 50                 # 50 matched pairs = 100 stores
+  spillover_stores: 40      # 20 near a treated store, 20 far controls
+  pre_weeks: 8
+  test_weeks: 8
+  base_lift: 0.08           # +8% promo lift on average
+  cannibalization: -0.025   # -2.5% at nearby spillover stores
+  start_date: "2025-01-06"
+
+model:
+  history_projects: 120
+  seed: 7
+  cutoff_pct: 0.25          # score projects after 25% of the timeline
+  material_overrun_pct: 0.04  # label: finishes >4% over budget
+  cv_folds: 5
+  risk_high: 0.45           # roughly 2x the 22% training base rate
+  risk_low: 0.22            # at the base rate
+
+projects:
+  - project_id: AMR-001
+    client: Ford Motor - Michigan Facility
+    start_date: "2024-01-15"
+    end_date: "2024-07-31"
+    planned_daily_budget: 4200
+    fleet_size: 12
+    region: North America
+
+  - project_id: AMR-002
+    client: Coca-Cola - Atlanta Warehouse
+    start_date: "2024-02-01"
+    end_date: "2024-08-15"
+    planned_daily_budget: 3800
+    fleet_size: 8
+    region: North America
+
+  - project_id: AMR-003
+    client: DHL - Singapore Hub
+    start_date: "2024-03-10"
+    end_date: "2024-09-30"
+    planned_daily_budget: 5100
+    fleet_size: 20
+    region: APAC
+
+  - project_id: AMR-004
+    client: Bosch - Stuttgart Plant
+    start_date: "2024-01-20"
+    end_date: "2024-06-30"
+    planned_daily_budget: 4700
+    fleet_size: 15
+    region: EMEA
+
+  - project_id: AMR-005
+    client: Amazon - Dallas FC
+    start_date: "2024-04-01"
+    end_date: "2024-10-15"
+    planned_daily_budget: 6200
+    fleet_size: 30
+    region: North America
+
+  - project_id: AMR-006
+    client: Unilever - Rotterdam DC
+    start_date: "2024-02-15"
+    end_date: "2024-08-31"
+    planned_daily_budget: 3500
+    fleet_size: 10
+    region: EMEA
+
+  - project_id: AMR-007
+    client: Foxconn - Shenzhen Assembly
+    start_date: "2024-05-01"
+    end_date: "2024-12-31"
+    planned_daily_budget: 5800
+    fleet_size: 25
+    region: APAC

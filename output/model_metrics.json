@@ -1,0 +1,48 @@
+{
+  "roc_auc": 0.8709677419354839,
+  "pr_auc": 0.7308766735507701,
+  "brier": 0.1342860707302287,
+  "positive_rate": 0.225,
+  "trained_projects": 120,
+  "cv_folds": 5,
+  "bottom_quartile_overrun_rate": 0.0,
+  "top_quartile_overrun_rate": 0.6666666666666666,
+  "model_version": "logreg-v1",
+  "label": "finishes more than material_overrun_pct over budget",
+  "cutoff_pct": 0.25,
+  "material_overrun_pct": 0.04,
+  "scored_projects": 7,
+  "high_risk": 1,
+  "top_coefficients": [
+    {
+      "feature": "early_overrun_pct",
+      "coefficient": 2.421581543808172,
+      "odds_ratio": 11.263659205992447
+    },
+    {
+      "feature": "spike_days",
+      "coefficient": -0.8340767284245258,
+      "odds_ratio": 0.4342752503898457
+    },
+    {
+      "feature": "avg_abs_variance_usd",
+      "coefficient": 0.6029124049136094,
+      "odds_ratio": 1.8274332833445823
+    },
+    {
+      "feature": "hw_share",
+      "coefficient": 0.4142368514328123,
+      "odds_ratio": 1.513215491700472
+    },
+    {
+      "feature": "avg_daily_actual",
+      "coefficient": -0.37403663421007166,
+      "odds_ratio": 0.6879517087999164
+    },
+    {
+      "feature": "max_delay_days",
+      "coefficient": 0.369435560499089,
+      "odds_ratio": 1.4469176866348856
+    }
+  ]
+}
