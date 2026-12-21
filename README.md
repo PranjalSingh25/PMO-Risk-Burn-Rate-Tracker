@@ -366,6 +366,7 @@ The screenshot is the Power BI version. The HTML report and the Tableau extracts
 | Document | What it covers |
 |---|---|
 | `CASE_STUDY.md` | Integrated consulting brief: findings, recommendations, limitations, 30/60/90 plan |
+| `docs/PRD.md` | Product requirements: problem, users, user stories, edge cases and success metrics |
 | `docs/DEMO.md` | Seven-minute demo script with expected numbers and fallbacks |
 | `docs/TABLEAU.md` | Tableau dashboard build guide and calculated fields |
 | `POWERBI_SETUP.md` | Power BI setup, DAX measures and theme |
